@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+
+/* ---------- tokens ---------- */
+:root {
+  --accent: #3d8bff;
+  --roxo: #7c5cff;
+  --rosa: #ff7aa8;
+  --pad: clamp(20px, 4vw, 56px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --bg: #0b0b0c;
+  --bg-2: #121214;
+  --fg: #f2f2f0;
+  --muted: #9a9a96;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --grain-opacity: 0.06;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f1ec;
+  --bg-2: #ebe8e1;
+  --fg: #111111;
+  --muted: #55534e;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-strong: rgba(0, 0, 0, 0.28);
+  --shadow: rgba(40, 30, 20, 0.18);
+  --grain-opacity: 0.09;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-roxo: var(--roxo);
+  --color-rosa: var(--rosa);
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- base (em camada, para os utilitários do Tailwind vencerem) ---------- */
+@layer base {
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0b0b0c;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+}
+
+.px-site {
+  padding-inline: var(--pad);
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* grão analógico por cima de tudo */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -5%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- revelar ao rolar ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- topo ---------- */
+@keyframes morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0) scale(1); }
+  50% { border-radius: 61% 39% 35% 65% / 58% 62% 38% 42%; transform: rotate(25deg) scale(1.08); }
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+@keyframes pulso {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, #28c840 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.blob { animation: morph 11s ease-in-out infinite; }
+.gira { animation: gira 36s linear infinite; }
+.gira-rev { animation: gira 60s linear infinite reverse; }
+.pulso { animation: pulso 1.8s ease-out infinite; }
+
+/* ---------- letreiro (marquee) ---------- */
+@keyframes letreiro { to { transform: translateX(-50%); } }
+.letreiro { animation: letreiro var(--dur, 40s) linear infinite; }
+.letreiro-rev { animation-direction: reverse; }
+.letreiro-wrap:hover .letreiro { animation-play-state: paused; }
+
+/* ---------- janela de navegador ---------- */
+.tela-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.2s ease,
+    transform 7s ease-out;
+}
+.tela-slide.ativa {
+  opacity: 1;
+  transform: scale(1);
+}
+@keyframes barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.barra {
+  transform-origin: left;
+  animation: barra var(--dur, 3000ms) linear forwards;
+}
+.barra.pausada { animation-play-state: paused; }
+
+/* contorno vazado para números gigantes */
+.vazado {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+}
+
+/* sublinhado que cresce */
+.sublinha {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.5s var(--ease);
+}
+.sublinha:hover,
+.sublinha:focus-visible {
+  background-size: 100% 1px;
+}
+
+.seta { display: inline-block; transition: transform 0.35s var(--ease); }
+.cta:hover .seta, .cta:focus-visible .seta { transform: translateX(6px); }
+
+/* troca de tema com círculo (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .grain { animation: none; }
+}
+
+/* ---------- menu de comandos e avisos ---------- */
+@keyframes aparece { from { opacity: 0; } }
+@keyframes sobe { from { opacity: 0; transform: translateY(16px) scale(0.98); } }

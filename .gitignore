@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+*.tsbuildinfo
+.claude
+# anotações internas de trabalho, não vão para o repositório público
+CLAUDE.md
+referencia

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>João Vitor de Medeiros · desenvolvedor full stack</title>
+    <meta
+      name="description"
+      content="Portfólio de João Vitor de Medeiros (Jv), desenvolvedor full stack em Recife. Estudante de Análise e Desenvolvimento de Sistemas na CESAR School e advogado de formação."
+    />
+    <meta name="author" content="João Vitor de Medeiros" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="João Vitor de Medeiros · desenvolvedor full stack" />
+    <meta
+      property="og:description"
+      content="Produtos de ponta a ponta com Node.js, React e PostgreSQL. Oito projetos, três premiados."
+    />
+    <meta property="og:image" content="https://jvmedeiros7.github.io/img/projetos/ponte-cultural-1.jpg" />
+    <meta property="og:url" content="https://jvmedeiros7.github.io/" />
+    <link rel="canonical" href="https://jvmedeiros7.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/img/perfil/jv-perfil-estudio.png" />
+    <script>
+      // aplica tema e cor de destaque antes da pintura, sem piscar
+      try {
+        var t = localStorage.getItem('jv-tema')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+        var a = localStorage.getItem('jv-destaque')
+        if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--accent', a)
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
