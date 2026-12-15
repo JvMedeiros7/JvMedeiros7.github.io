@@ -42,8 +42,8 @@ export const projetos: Projeto[] = [
     slug: 'iara',
     categoria: 'jogo educativo',
     descricao:
-      'Jogo educativo de horror corporativo sobre letramento em IA, feito no Projeto Integrador por um squad de 8 pessoas.',
-    papel: 'Fiz o motor 2D em C com raylib, a versão de terminal com testes e o suporte a controle de PS5. 85 commits.',
+      'Jogo educativo de horror corporativo sobre letramento em IA, feito no Projeto Integrador por um squad de 7 pessoas.',
+    papel: 'Fiz a suíte de testes de sistema com bug tracker, a versão em C que roda no terminal e o suporte a controle de PS5.',
     stack: ['C', 'raylib', 'Haskell', 'GitFlow'],
     selos: ['1º lugar voto geral · Tecnight', 'Projeto destaque · MostraTech Design'],
     link: { rotulo: 'ver repositório', href: 'https://github.com/ByRodrigoVasco/IARA' },
