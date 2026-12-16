@@ -1,6 +1,6 @@
 import {
   siAstro, siC, siCloudflare, siExpress, siGit, siGreensock, siHaskell, siJavascript, siJsonwebtokens,
-  siNodedotjs, siPostgresql, siPrisma, siPython, siRailway, siRaylib, siReact, siTailwindcss,
+  siNodedotjs, siOpenjdk, siPostgresql, siPrisma, siPython, siRailway, siRaylib, siReact, siSpringboot, siTailwindcss,
   siTypescript, siVercel, siVite, siVitest, siWebgl,
 } from 'simple-icons'
 
@@ -24,6 +24,8 @@ export const icones: Record<string, Icone> = {
   PostgreSQL: de(siPostgresql),
   Prisma: de(siPrisma),
   JWT: de(siJsonwebtokens),
+  Java: { path: siOpenjdk.path, cor: '#F89820' },
+  'Spring Boot': de(siSpringboot),
   C: de(siC),
   raylib: de(siRaylib),
   Haskell: de(siHaskell),

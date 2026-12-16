@@ -3,7 +3,8 @@ export const perfil = {
   apelido: 'jv.medeiros',
   local: 'recife, pe',
   cargo: 'desenvolvedor full stack',
-  bio: 'Construo produtos de ponta a ponta com Node.js, React e PostgreSQL. Advogado de formação: levo regra de negócio, contratos e LGPD para dentro do código.',
+  formacao: { curso: 'Análise e Desenvolvimento de Sistemas', escola: 'CESAR School' },
+  bio: 'Construo produtos web de ponta a ponta com TypeScript, React, Node.js e PostgreSQL. Foram oito projetos em 2026, três deles premiados.',
   status: 'aberto a vagas para 2027',
   email: 'jvmedeiros7@hotmail.com',
   foto: '/img/perfil/jv-perfil-estudio.png',
@@ -60,7 +61,7 @@ export const trajetoria: Marco[] = [
   {
     ano: '2022',
     tipo: 'direito',
-    titulo: 'Líder de Acordos e Análise',
+    titulo: 'Assistente Jurídico e Líder de Acordos',
     sub: 'Queiroz Cavalcanti. Gestão de equipe por dados.',
   },
   {
@@ -95,16 +96,19 @@ export const competencias = [
   },
   {
     titulo: 'testes',
-    texto: 'Vitest, testes Apex e testes de terminal. O que tem regra de negócio tem teste.',
+    texto: 'Vitest, testes de sistema e testes de terminal. O que tem regra de negócio tem teste.',
     terminal: ['$ npm test', '✓ calculadoras trabalhistas', '✓ regras de negócio', '✓ tudo verde'],
   },
 ]
 
 export const stack = [
   { grupo: 'front', itens: ['React', 'TypeScript', 'JavaScript', 'Astro', 'Vite', 'Tailwind CSS', 'GSAP', 'WebGL'] },
-  { grupo: 'back', itens: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT'] },
+  { grupo: 'back', itens: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'JWT', 'Java', 'Spring Boot'] },
   { grupo: 'além da web', itens: ['C', 'raylib', 'Haskell', 'Python', 'Salesforce', 'Apex', 'Flows'] },
   { grupo: 'entrega', itens: ['Vitest', 'GitFlow', 'Vercel', 'Railway', 'Cloudflare'] },
 ]
+
+/** Tecnologias que este próprio site usa e que não aparecem na stack de nenhum projeto. */
+export const usadoNesteSite = ['Tailwind CSS']
 
 export const simbolos = ['{', '}', '/', '<', '>', '10', 'λ', '⌘', '*', '#', '01', '=', '§', '∆', '::', '()', '[]', '&']

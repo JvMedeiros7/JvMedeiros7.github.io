@@ -30,7 +30,7 @@ export const projetos: Projeto[] = [
     categoria: 'marketplace',
     descricao:
       'Marketplace que conecta produtores culturais a empresas patrocinadoras, com curadoria, editais e métricas de engajamento em tempo real.',
-    papel: 'Co-fundador e dev full stack, na Residência Tecnológica Porto Digital (desde 05/2026).',
+    papel: 'Co-fundador e dev full stack, na Residência Tecnológica Porto Digital (desde 04/2026).',
     stack: ['Node.js', 'Express', 'React', 'PostgreSQL', 'Prisma', 'JWT'],
     selos: ['2º lugar · DemoDay Porto Digital', 'Top 10 do KickOff 2026 entre 60 equipes'],
     link: { rotulo: 'repositório privado' },
@@ -76,7 +76,7 @@ export const projetos: Projeto[] = [
     categoria: 'salesforce',
     descricao:
       'Gestão de contratos, aditivos e renovações em Salesforce, com análise de risco por IA. Feito na Residência Tecnológica RiseUp do Porto Digital, em parceria com a Capgemini.',
-    papel: 'Implementei Flows, processo de aprovação, Trigger Handler, integração ViaCEP (Queueable) e testes Apex.',
+    papel: 'Liderei o squad e gerenciei o andamento do desenvolvimento, em conjunto com um colega. O sistema usa Flows, processo de aprovação, Apex e integração com ViaCEP.',
     stack: ['Salesforce', 'Apex', 'Flows', 'LLM'],
     selos: ['Destaque da CESAR School · escolhido para o CODAY Porto Digital', 'Residência RiseUp · Porto Digital × Capgemini'],
     link: { rotulo: 'ver repositório', href: 'https://github.com/guialveess/sf-gestao-contratos' },

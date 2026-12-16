@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { projetos } from '../data/projetos'
 import { corVisivel, icones } from '../data/icones'
-import { stack } from '../data/site'
+import { stack, usadoNesteSite } from '../data/site'
 
 function Logo({ nome, tamanho = 28 }: { nome: string; tamanho?: number }) {
   const ic = icones[nome]
@@ -44,11 +44,11 @@ export function Stack() {
         <div>
           <p className="m-0 font-mono text-[13px] text-muted">stack</p>
           <h3 className="m-0 mt-3 text-[clamp(28px,3.6vw,48px)] leading-[1.05] font-extrabold tracking-[-0.035em]">
-            Ferramentas do dia a dia<span className="text-accent">.</span>
+            Linguagens e ferramentas<span className="text-accent">.</span>
           </h3>
         </div>
         <p className="m-0 font-mono text-[12px] text-muted">
-          ({todas.length}) tecnologias em {projetos.length} projetos
+          {todas.length} tecnologias · {projetos.length} projetos
         </p>
       </div>
 
@@ -139,9 +139,9 @@ export function Stack() {
                       /{slug}
                     </button>
                   ))
-                ) : (
+                ) : usadoNesteSite.includes(t.nome) ? (
                   <span className="font-mono text-[10.5px] text-muted">usado neste site</span>
-                )}
+                ) : null}
               </div>
             </li>
           )

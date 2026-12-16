@@ -55,9 +55,7 @@ export function Hero({ pronto }: { pronto: boolean }) {
                 {perfil.status}
               </span>
             </div>
-            <p className="mb-5 font-mono text-[13px] text-muted">
-              {perfil.local} · {perfil.cargo}
-            </p>
+            <p className="mb-5 font-mono text-[13px] text-muted">{perfil.local}</p>
           </div>
 
           <h1 className="m-0 text-[clamp(52px,9.4vw,150px)] leading-[0.88] font-extrabold tracking-[-0.045em]">
@@ -73,7 +71,17 @@ export function Hero({ pronto }: { pronto: boolean }) {
             </span>
           </h1>
 
-          <p {...entra(420)} className={`${entra(420).className} mt-7 max-w-[560px] text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-muted`}>
+          <div {...entra(360)} className={`${entra(360).className} mt-8`}>
+            <p className="m-0 text-[clamp(24px,2.7vw,38px)] leading-[1.1] font-bold tracking-[-0.03em]">
+              {perfil.cargo}
+            </p>
+            <p className="m-0 mt-3 text-[clamp(16px,1.5vw,20px)] leading-[1.4]">
+              Estudo {perfil.formacao.curso} na{' '}
+              <span className="font-bold whitespace-nowrap text-accent">{perfil.formacao.escola}</span>
+            </p>
+          </div>
+
+          <p {...entra(420)} className={`${entra(420).className} mt-5 max-w-[560px] text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-muted`}>
             {perfil.bio}
           </p>
 
@@ -112,7 +120,7 @@ export function Hero({ pronto }: { pronto: boolean }) {
               background: 'radial-gradient(circle at 35% 30%, var(--rosa) 0%, var(--roxo) 38%, var(--accent) 70%)',
               maskImage: 'radial-gradient(circle, #000 52%, transparent 71%)',
               WebkitMaskImage: 'radial-gradient(circle, #000 52%, transparent 71%)',
-              translate: 'calc(var(--px) * -10px) calc(var(--py) * -8px)',
+              translate: 'calc(-50% + var(--px) * -10px) calc(var(--py) * -8px)',
             }}
           />
           <div
@@ -143,7 +151,7 @@ export function Hero({ pronto }: { pronto: boolean }) {
             aria-hidden="true"
             className="absolute top-[44%] left-[-10%] hidden -rotate-3 rounded-md border border-line bg-bg/80 px-2.5 py-1.5 font-mono text-[11px] text-muted backdrop-blur sm:block"
           >
-            <span className="text-accent">const</span> jv = <span className="text-fg">'dev + direito'</span>
+            <span className="text-accent">const</span> jv = <span className="text-fg">'dev full stack'</span>
           </span>
         </div>
       </div>
