@@ -2,12 +2,13 @@
 
 Passagem de bastão entre as máquinas de desenvolvimento. Este repositório é público: anotar aqui só informação técnica do projeto.
 
-**Última atualização:** 18/12/2026, no Mac
+**Última atualização:** 18/12/2026, no PC
 
 ## Feito
 
 - Projeto clonado e validado no macOS com Node 26: `npm ci`, testes e build passando.
 - `.gitattributes` adicionado para padronizar o fim de linha (LF) entre Windows e macOS.
+- Pull do Mac recebido e validado no Windows.
 
 ## A seguir
 
